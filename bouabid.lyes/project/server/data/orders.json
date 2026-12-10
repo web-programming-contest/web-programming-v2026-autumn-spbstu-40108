@@ -1,0 +1,66 @@
+[
+  {
+    "id": 567800,
+    "date": "28.04.2024",
+    "itemsCount": 1,
+    "totalPrice": 6990,
+    "phone": "+7 (999) 123-45-67",
+    "deliveryType": "Самовывоз",
+    "paymentMethod": "По карте",
+    "items": [
+      {
+        "id": 5,
+        "name": "Беспроводная акустика",
+        "price": 6990,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 436789,
+    "date": "01.03.2024",
+    "itemsCount": 4,
+    "totalPrice": 54378,
+    "phone": "+7 (999) 765-43-21",
+    "deliveryType": "Доставка",
+    "address": "г. Санкт-Петербург, Невский пр-т, д. 10",
+    "paymentMethod": "По карте",
+    "items": [
+      {
+        "id": 6,
+        "name": "Смартфон Samsung Galaxy A55 5G 256 ГБ фиолетовый",
+        "price": 43999,
+        "quantity": 1
+      },
+      {
+        "id": 22,
+        "name": "Умная колонка Яндекс Станция Лайт с Алисой на YaGPT, 5 Вт, бирюзовая",
+        "price": 4990,
+        "quantity": 2
+      },
+      {
+        "id": 11,
+        "name": "Фитнес-браслет HUAWEI Band 8 (ASK-B19) зеленый",
+        "price": 2299,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 405674,
+    "date": "12.02.2024",
+    "itemsCount": 2,
+    "totalPrice": 1300,
+    "phone": "+7 (999) 333-22-11",
+    "deliveryType": "Самовывоз",
+    "paymentMethod": "Наличными",
+    "items": [
+      {
+        "id": 18,
+        "name": "Чехол-подвеска Red Line для Airtag силиконовый с карабином, красный",
+        "price": 490,
+        "quantity": 2
+      }
+    ]
+  }
+]
