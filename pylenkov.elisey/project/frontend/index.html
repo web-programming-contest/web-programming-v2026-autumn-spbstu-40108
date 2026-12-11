@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gadget Hub</title>
+    <link rel="icon" href="/assets/icons/catalog.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Gadget Hub — главная">
+          <img src="/assets/logo.png" alt="Gadget Hub">
+        </a>
+        <nav aria-label="Основное меню">
+          <a href="/catalog">
+            <img class="icon" src="/assets/icons/catalog.svg" alt="">
+            Каталог
+          </a>
+          <a href="/cart" id="cart-link" hidden>
+            <img class="icon" src="/assets/icons/card.svg" alt="">
+            Корзина
+            <span id="cart-count" class="counter" hidden></span>
+          </a>
+          <a href="/login" id="login-link">
+            <img class="icon" src="/assets/icons/profile.svg" alt="">
+            Войти
+          </a>
+          <button data-logout hidden>
+            <img class="icon" src="/assets/icons/profile.svg" alt="">
+            Выйти
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <p class="wrap">Загрузка…</p>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          <a class="footer-brand" href="/">Gadget Hub</a>
+          <p>Магазин надежных гаджетов</p>
+        </div>
+        <a class="footer-phone" href="tel:+78006783424">
+          <img class="icon" src="/assets/icons/mobile.svg" alt="">
+          8 (800) 678-34-24
+        </a>
+        <div class="socials">
+          <a href="https://vk.com/" aria-label="ВКонтакте">
+            <img src="/assets/social/vk.png" alt="">
+          </a>
+          <a href="https://telegram.org/" aria-label="Telegram">
+            <img src="/assets/social/telegram.png" alt="">
+          </a>
+          <a href="https://www.whatsapp.com/" aria-label="WhatsApp">
+            <img src="/assets/social/whatsapp.png" alt="">
+          </a>
+        </div>
+        <small>© 2026 ООО «Гаджет Хаб». Все права защищены</small>
+      </div>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button class="close" aria-label="Закрыть">×</button>
+      </form>
+      <div id="dialog-body"></div>
+    </dialog>
+
+    <template id="template-home-page">
+      <div class="wrap home">
+        <h1 class="sr-only">Магазин гаджетов Gadget Hub</h1>
+        <a class="hero" href="/catalog?product=34">
+          <img
+            src="/assets/hero.webp"
+            alt="Суперраспродажа. Умный робот-друг Reddy Air за 27 990 ₽, скидка 10%"
+          >
+        </a>
+        <div id="carousels">
+          <section class="carousel" id="hits">
+            <div>
+              <span class="benefit-icon rose" aria-hidden="true">★</span>
+              <h2>Хиты продаж</h2>
+              <p>Самые популярные, проверенные и надежные гаджеты.</p>
+            </div>
+            <button class="arrow" data-step="-1" aria-label="Хиты продаж: назад">‹</button>
+            <div class="carousel-items"></div>
+            <button class="arrow" data-step="1" aria-label="Хиты продаж: вперед">›</button>
+          </section>
+
+          <section class="carousel" id="latest">
+            <div>
+              <span class="benefit-icon green" aria-hidden="true">✦</span>
+              <h2>Новинки</h2>
+              <p>Самое новое и свежее на рынке электроники.</p>
+            </div>
+            <button class="arrow" data-step="-1" aria-label="Новинки: назад">‹</button>
+            <div class="carousel-items"></div>
+            <button class="arrow" data-step="1" aria-label="Новинки: вперед">›</button>
+          </section>
+        </div>
+        <section class="benefits">
+          <h2>Преимущества</h2>
+          <div class="benefit-grid">
+            <div>
+              <span class="benefit-icon rose" aria-hidden="true">⏩</span>
+              <strong>Утром заказали,<br>вечером получили</strong>
+            </div>
+            <div>
+              <span class="benefit-icon blue" aria-hidden="true">↻</span>
+              <strong>С товаром что-то не так?<br>Вернем деньги</strong>
+            </div>
+            <div>
+              <span class="benefit-icon green" aria-hidden="true">✓</span>
+              <strong>Только оригинальные<br>товары</strong>
+            </div>
+          </div>
+        </section>
+        <section class="contacts">
+          <h2>Работаем 24/7</h2>
+          <div>
+            <a href="tel:+78006783424">
+              <img class="icon" src="/assets/icons/mobile.svg" alt="">
+              8 (800) 678-34-24
+            </a>
+            <a href="mailto:gadget@hub.ru">
+              <span aria-hidden="true">✉</span>
+              gadget@hub.ru
+            </a>
+            <span>
+              <span aria-hidden="true">●</span>
+              Санкт-Петербург, ул. Барочная, д. 7, корпус 2
+            </span>
+          </div>
+        </section>
+      </div>
+    </template>
+
+    <template id="template-login-page">
+      <div class="login-panel">
+        <h1>Добро пожаловать!</h1>
+        <form class="panel" id="login-form" novalidate>
+          <label class="field">
+            Логин
+            <span class="required" aria-hidden="true">*</span>
+            <input type="text" name="login" required maxlength="250" autocomplete="username">
+            <span class="field-error" aria-live="polite"></span>
+          </label>
+          <label class="field">
+            Пароль
+            <span class="required" aria-hidden="true">*</span>
+            <input type="password" name="password" required maxlength="250"
+                   autocomplete="current-password">
+            <span class="field-error" aria-live="polite"></span>
+          </label>
+          <button class="primary">Войти</button>
+        </form>
+      </div>
+    </template>
+
+    <template id="template-catalog-page">
+      <div class="wrap catalog">
+        <h1>Каталог товаров</h1>
+        <div class="catalog-layout">
+          <section>
+            <div class="sort">
+              <label>
+                Сортировка
+                <select id="sort">
+                  <option value="new">По новизне</option>
+                  <option value="popularity">По популярности</option>
+                  <option value="price">По цене</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Направление сортировки</span>
+                <select id="direction">
+                  <option value="-1">По убыванию</option>
+                  <option value="1">По возрастанию</option>
+                </select>
+              </label>
+            </div>
+            <div id="grid" class="grid"></div>
+            <nav id="pages" class="pagination" aria-label="Страницы каталога"></nav>
+          </section>
+          <form class="filters" id="filters">
+            <fieldset>
+              <legend>Цена, ₽</legend>
+              <div class="range">
+                <label>
+                  От
+                  <input type="number" min="0" name="min" placeholder="0">
+                </label>
+                <label>
+                  До
+                  <input type="number" min="0" name="max">
+                </label>
+              </div>
+            </fieldset>
+            <fieldset id="filter-type">
+              <legend>Тип товара</legend>
+            </fieldset>
+            <fieldset id="filter-color">
+              <legend>Цвет</legend>
+            </fieldset>
+            <div class="actions">
+              <button class="primary">Показать</button>
+              <button type="reset" class="quiet">Сбросить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </template>
+
+    <template id="template-cart-page">
+      <div class="wrap cart-wrap">
+        <h1 class="sr-only">Корзина и история заказов</h1>
+        <nav class="tabs" aria-label="Разделы корзины">
+          <a href="/cart">Корзина</a>
+          <a href="/cart?tab=history">История заказов</a>
+        </nav>
+        <div id="cart-panel"></div>
+      </div>
+    </template>
+
+    <template id="template-empty-cart">
+      <div class="empty-cart">
+        <img src="/assets/empty.png" alt="">
+        <h2>Пока пусто</h2>
+        <p>
+          Ознакомьтесь с новинками и хитами на главной
+          <br>
+          или найдите нужное в каталоге.
+        </p>
+        <div class="actions">
+          <a class="primary" href="/catalog">Перейти в каталог</a>
+          <a href="/">Главная страница</a>
+        </div>
+      </div>
+    </template>
+
+    <template id="template-checkout-fields">
+      <section class="panel" id="basket-list" aria-label="Товары в корзине">
+        <div class="select-row">
+          <label class="choice">
+            <input id="select-all" type="checkbox"> Выбрать все
+          </label>
+          <button class="quiet" data-remove-selected>× Удалить выбранные</button>
+        </div>
+        <div id="cart-rows"></div>
+        <p id="cart-total" class="cart-total"></p>
+      </section>
+      <section class="checkout">
+        <h2>Оформление заказа</h2>
+        <form class="panel" id="checkout" novalidate>
+          <div class="field-pair">
+            <label class="field">
+              Телефон
+              <span class="required" aria-hidden="true">*</span>
+              <input type="tel" name="phone" required maxlength="250">
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label class="field">
+              Почта
+              <input type="email" name="email" maxlength="250">
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+          </div>
+          <fieldset class="delivery">
+            <legend class="sr-only">Способ получения</legend>
+            <label class="choice">
+              <input type="radio" name="delivery" value="pickup" checked>
+              Самовывоз
+            </label>
+            <label class="choice">
+              <input type="radio" name="delivery" value="delivery">
+              Доставка
+            </label>
+          </fieldset>
+          <label class="field" hidden>
+            Адрес доставки
+            <span class="required" aria-hidden="true">*</span>
+            <input type="text" name="address" required maxlength="250" disabled>
+            <span class="field-error" aria-live="polite"></span>
+          </label>
+          <label class="field payment">
+            Способ оплаты
+            <select name="payment">
+              <option value="card">По карте</option>
+              <option value="cash">Наличными</option>
+            </select>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="wrap">
+            Нужна упаковка
+          </label>
+          <button class="primary">Оформить заказ</button>
+        </form>
+      </section>
+    </template>
+  </body>
+</html>
