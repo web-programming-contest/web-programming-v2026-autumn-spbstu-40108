@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - ./backend/data:/app/data
+
+  frontend:
+    image: python:3.13-alpine
+    working_dir: /site
+    command: ['python', '-m', 'http.server', '3000', '--bind', '0.0.0.0']
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - ./frontend:/site:ro
