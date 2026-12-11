@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Вход</title>
+    <link href="style.css" rel="stylesheet" />
+    <script src="login.js" type="module"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-row">
+        <a href="index.html">
+          <img alt="Gadget Hub" src="images/logo.svg" />
+        </a>
+        <nav class="menu">
+          <a class="menu-item" href="catalog.html">
+            <img alt="" src="images/catalog.svg" />
+            Каталог
+          </a>
+          <a class="menu-item" hidden href="cart.html" id="cart-link">
+            <img alt="" src="images/cart.svg" />
+            Корзина
+            <span class="badge" id="cart-count"></span>
+          </a>
+          <a class="menu-item active" hidden href="login.html" id="login-link">
+            <img alt="" src="images/profile.svg" />
+            Войти
+          </a>
+          <button class="menu-item" hidden id="logout" type="button">
+            <img alt="" src="images/profile.svg" />
+            Выйти
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="login-page">
+      <h1>Добро пожаловать!</h1>
+      <form class="login-form" id="login-form" novalidate>
+        <label class="field">
+          Логин
+          <input name="login" required type="text" />
+          <span class="error-text">Заполните обязательное поле</span>
+        </label>
+        <label class="field">
+          Пароль
+          <input
+            autocomplete="current-password"
+            name="password"
+            required
+            type="password"
+          />
+          <span class="error-text">Заполните обязательное поле</span>
+        </label>
+        <button class="button" type="submit">Войти</button>
+      </form>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <p class="footer-title">Gadget Hub</p>
+          <p>Магазин надежных гаджетов</p>
+          <p class="copyright">© 2024 ООО “Гаджет Хаб”. Все права защищены</p>
+        </div>
+        <a class="footer-phone" href="tel:88006783424">
+          <img alt="" src="images/mobile.svg" />
+          8&nbsp;(800)&nbsp;678&#8209;34&#8209;24
+        </a>
+        <div class="socials">
+          <a href="https://vk.com">
+            <img alt="ВКонтакте" src="images/vk.png" />
+          </a>
+          <a href="https://t.me">
+            <img alt="Telegram" src="images/telegram.png" />
+          </a>
+          <a href="https://www.whatsapp.com">
+            <img alt="WhatsApp" src="images/whatsapp.png" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="dialog" id="error-dialog">
+      <form class="dialog-form" method="dialog">
+        <button aria-label="Закрыть" class="close" type="submit">×</button>
+        <p>
+          Такого пользователя нет, возможно неправильный логин или пароль -
+          проверьте данные
+        </p>
+        <div class="buttons">
+          <button class="button" type="submit">Ок</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

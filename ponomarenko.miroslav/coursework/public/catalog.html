@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Каталог</title>
+    <link href="style.css" rel="stylesheet" />
+    <script src="catalog.js" type="module"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-row">
+        <a href="index.html">
+          <img alt="Gadget Hub" src="images/logo.svg" />
+        </a>
+        <nav class="menu">
+          <a class="menu-item active" href="catalog.html">
+            <img alt="" src="images/catalog.svg" />
+            Каталог
+          </a>
+          <a class="menu-item" hidden href="cart.html" id="cart-link">
+            <img alt="" src="images/cart.svg" />
+            Корзина
+            <span class="badge" id="cart-count"></span>
+          </a>
+          <a class="menu-item" hidden href="login.html" id="login-link">
+            <img alt="" src="images/profile.svg" />
+            Войти
+          </a>
+          <button class="menu-item" hidden id="logout" type="button">
+            <img alt="" src="images/profile.svg" />
+            Выйти
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" hidden>
+      <h1>Каталог товаров</h1>
+      <div class="chips">
+        <button class="chip active" data-sort="new" type="button">Новые</button>
+        <button class="chip" data-sort="old" type="button">Старые</button>
+        <button class="chip" data-sort="popular" type="button">
+          Популярные
+        </button>
+        <button class="chip" data-sort="unpopular" type="button">
+          Непопулярные
+        </button>
+        <button class="chip" data-sort="cheap" type="button">Подешевле</button>
+        <button class="chip" data-sort="expensive" type="button">
+          Подороже
+        </button>
+      </div>
+      <div class="catalog">
+        <div>
+          <div class="cards" id="cards"></div>
+          <p id="not-found">Товары по вашему запросу не найдены</p>
+          <div class="pages" id="pages"></div>
+        </div>
+        <form class="filters" id="filters">
+          <h3>Цена, ₽</h3>
+          <div class="prices">
+            <label class="field">
+              От
+              <input min="0" name="from" type="number" />
+            </label>
+            <label class="field">
+              До
+              <input min="1" name="to" type="number" />
+            </label>
+          </div>
+          <h3>Тип товара</h3>
+          <div id="type"></div>
+          <h3>Цвет</h3>
+          <div id="color"></div>
+          <div class="buttons">
+            <button class="button" type="submit">Показать</button>
+            <button class="link-button" type="reset">Сбросить</button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <p class="footer-title">Gadget Hub</p>
+          <p>Магазин надежных гаджетов</p>
+          <p class="copyright">© 2024 ООО “Гаджет Хаб”. Все права защищены</p>
+        </div>
+        <a class="footer-phone" href="tel:88006783424">
+          <img alt="" src="images/mobile.svg" />
+          8&nbsp;(800)&nbsp;678&#8209;34&#8209;24
+        </a>
+        <div class="socials">
+          <a href="https://vk.com">
+            <img alt="ВКонтакте" src="images/vk.png" />
+          </a>
+          <a href="https://t.me">
+            <img alt="Telegram" src="images/telegram.png" />
+          </a>
+          <a href="https://www.whatsapp.com">
+            <img alt="WhatsApp" src="images/whatsapp.png" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <template id="card">
+      <article class="card">
+        <div class="card-info">
+          <div class="photo-box">
+            <img alt="" class="photo" src="images/image_1.png" />
+            <div class="labels">
+              <span class="label new">Новинка</span>
+              <span class="label hit">Хит</span>
+            </div>
+          </div>
+          <p class="price"></p>
+          <p class="name"></p>
+          <p class="rating"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="buy">
+      <div class="buy">
+        <button class="button add" type="button">В корзину</button>
+        <div class="counter" hidden>
+          <button class="minus" type="button">−</button>
+          <span class="count"></span>
+          <button class="plus" type="button">+</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="spec">
+      <p class="spec">
+        <span class="spec-name"></span>
+        <span class="spec-line"></span>
+        <span class="spec-value"></span>
+      </p>
+    </template>
+
+    <dialog class="dialog product" id="popup">
+      <form method="dialog">
+        <button aria-label="Закрыть" class="close" type="submit">×</button>
+      </form>
+      <div class="product-row">
+        <div class="photo-box">
+          <img alt="" class="photo" src="images/image_1.png" />
+          <div class="labels">
+            <span class="label new">Новинка</span>
+            <span class="label hit">Хит</span>
+          </div>
+        </div>
+        <div>
+          <h2 class="name">Товар</h2>
+          <p class="rating"></p>
+          <p id="description"></p>
+          <h3>Характеристики</h3>
+          <div id="specs"></div>
+          <p class="price"></p>
+          <div id="popup-buy"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

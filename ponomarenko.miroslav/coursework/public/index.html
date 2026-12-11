@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gadget Hub</title>
+    <link href="style.css" rel="stylesheet" />
+    <script src="index.js" type="module"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-row">
+        <a href="index.html">
+          <img alt="Gadget Hub" src="images/logo.svg" />
+        </a>
+        <nav class="menu">
+          <a class="menu-item" href="catalog.html">
+            <img alt="" src="images/catalog.svg" />
+            Каталог
+          </a>
+          <a class="menu-item" hidden href="cart.html" id="cart-link">
+            <img alt="" src="images/cart.svg" />
+            Корзина
+            <span class="badge" id="cart-count"></span>
+          </a>
+          <a class="menu-item" hidden href="login.html" id="login-link">
+            <img alt="" src="images/profile.svg" />
+            Войти
+          </a>
+          <button class="menu-item" hidden id="logout" type="button">
+            <img alt="" src="images/profile.svg" />
+            Выйти
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <img
+        alt="Скидка 10% на умного робота"
+        class="banner"
+        src="images/banner.jpg"
+      />
+      <section class="carousel" id="hits">
+        <div>
+          <img alt="" src="images/fire.svg" />
+          <h2>Хиты продаж</h2>
+          <p>
+            Тысячи покупателей уже одобрили эти товары. Самые популярные,
+            проверенные и надежные гаджеты!
+          </p>
+        </div>
+        <button aria-label="Назад" class="arrow prev" type="button">‹</button>
+        <div class="carousel-list"></div>
+        <button aria-label="Вперед" class="arrow next" type="button">›</button>
+      </section>
+
+      <section class="carousel" id="new-goods">
+        <div>
+          <img alt="" src="images/sparkle.svg" />
+          <h2>Новинки</h2>
+          <p>
+            Их только произвели - они уже у нас! Все самое новое и свежее на
+            рынке электроники
+          </p>
+        </div>
+        <button aria-label="Назад" class="arrow prev" type="button">‹</button>
+        <div class="carousel-list"></div>
+        <button aria-label="Вперед" class="arrow next" type="button">›</button>
+      </section>
+
+      <h2>Преимущества</h2>
+      <div class="advantages">
+        <div class="advantage">
+          <img alt="" src="images/rocket.svg" />
+          <h3>Утром заказали, вечером&nbsp;получили</h3>
+        </div>
+        <div class="advantage">
+          <img alt="" src="images/money.svg" />
+          <h3>С товаром что-то не так? Вернем деньги</h3>
+        </div>
+        <div class="advantage">
+          <img alt="" src="images/certificate.svg" />
+          <h3>Только оригинальные товары</h3>
+        </div>
+      </div>
+      <h2>Работаем 24/7</h2>
+      <div class="contacts">
+        <p class="contact">
+          <img alt="" src="images/phone.svg" />
+          8 (800) 678-34-24
+        </p>
+        <p class="contact">
+          <img alt="" src="images/mail.svg" />
+          gadget@hub.ru
+        </p>
+        <p class="contact">
+          <img alt="" src="images/pin.svg" />
+          Санкт-Петербург, ул. Барочная, д.7, корпус 2
+        </p>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <p class="footer-title">Gadget Hub</p>
+          <p>Магазин надежных гаджетов</p>
+          <p class="copyright">© 2024 ООО “Гаджет Хаб”. Все права защищены</p>
+        </div>
+        <a class="footer-phone" href="tel:88006783424">
+          <img alt="" src="images/mobile.svg" />
+          8&nbsp;(800)&nbsp;678&#8209;34&#8209;24
+        </a>
+        <div class="socials">
+          <a href="https://vk.com">
+            <img alt="ВКонтакте" src="images/vk.png" />
+          </a>
+          <a href="https://t.me">
+            <img alt="Telegram" src="images/telegram.png" />
+          </a>
+          <a href="https://www.whatsapp.com">
+            <img alt="WhatsApp" src="images/whatsapp.png" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <template id="card">
+      <article class="card">
+        <div class="card-info">
+          <div class="photo-box">
+            <img alt="" class="photo" src="images/image_1.png" />
+            <div class="labels">
+              <span class="label new">Новинка</span>
+              <span class="label hit">Хит</span>
+            </div>
+          </div>
+          <p class="price"></p>
+          <p class="name"></p>
+          <p class="rating"></p>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>

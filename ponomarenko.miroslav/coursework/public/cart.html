@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Корзина</title>
+    <link href="style.css" rel="stylesheet" />
+    <script src="cart.js" type="module"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-row">
+        <a href="index.html">
+          <img alt="Gadget Hub" src="images/logo.svg" />
+        </a>
+        <nav class="menu">
+          <a class="menu-item" href="catalog.html">
+            <img alt="" src="images/catalog.svg" />
+            Каталог
+          </a>
+          <a class="menu-item active" hidden href="cart.html" id="cart-link">
+            <img alt="" src="images/cart.svg" />
+            Корзина
+            <span class="badge" id="cart-count"></span>
+          </a>
+          <a class="menu-item" hidden href="login.html" id="login-link">
+            <img alt="" src="images/profile.svg" />
+            Войти
+          </a>
+          <button class="menu-item" hidden id="logout" type="button">
+            <img alt="" src="images/profile.svg" />
+            Выйти
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="gray" hidden>
+      <div class="container">
+        <div class="tabs">
+          <button class="tab active" id="cart-tab" type="button">
+            Корзина
+          </button>
+          <button class="tab" id="history-tab" type="button">
+            История заказов
+          </button>
+        </div>
+        <div id="cart-section">
+          <div class="empty-cart" id="empty-cart">
+            <img alt="" src="images/basket.svg" />
+            <h1>Пока пусто</h1>
+            <p>
+              Ознакомьтесь с новинками и хитами на главной или найдите нужное в
+              каталоге
+            </p>
+            <div class="buttons">
+              <a class="button" href="catalog.html">Перейти в каталог</a>
+              <a class="link" href="index.html">Главная страница</a>
+            </div>
+          </div>
+          <div id="full-cart">
+            <div class="panel">
+              <div class="buttons">
+                <label class="check">
+                  <input id="select-all" type="checkbox" />
+                  Выбрать все
+                </label>
+                <button
+                  class="link-button delete delete-selected"
+                  id="delete-selected"
+                  type="button"
+                >
+                  × Удалить выбранные
+                </button>
+              </div>
+              <div id="cart-list"></div>
+              <p class="total" id="total"></p>
+            </div>
+            <h1>Оформление заказа</h1>
+            <form class="panel order-form" id="order-form" novalidate>
+              <label class="field">
+                Телефон
+                <input name="phone" required type="tel" />
+                <span class="error-text">Заполните обязательное поле</span>
+              </label>
+              <label class="field">
+                E-mail
+                <input name="email" type="email" />
+              </label>
+              <div class="radios wide">
+                <label class="check">
+                  <input
+                    checked
+                    name="delivery"
+                    type="radio"
+                    value="Самовывоз"
+                  />
+                  Самовывоз
+                </label>
+                <label class="check">
+                  <input name="delivery" type="radio" value="Доставка" />
+                  Доставка
+                </label>
+              </div>
+              <label class="field wide" hidden id="address-field">
+                Адрес доставки
+                <input id="address" name="address" type="text" />
+                <span class="error-text">Заполните обязательное поле</span>
+              </label>
+              <label class="field">
+                Способ оплаты
+                <select name="payment" required>
+                  <option value="">Не выбрано</option>
+                  <option>По карте</option>
+                  <option>Наличными</option>
+                </select>
+                <span class="error-text">Заполните обязательное поле</span>
+              </label>
+              <label class="check wide">
+                <input name="packing" type="checkbox" value="Да" />
+                Нужна упаковка
+              </label>
+              <button class="button" type="submit">Оформить заказ</button>
+            </form>
+          </div>
+        </div>
+        <div class="panel history" hidden id="history"></div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row">
+        <div>
+          <p class="footer-title">Gadget Hub</p>
+          <p>Магазин надежных гаджетов</p>
+          <p class="copyright">© 2024 ООО “Гаджет Хаб”. Все права защищены</p>
+        </div>
+        <a class="footer-phone" href="tel:88006783424">
+          <img alt="" src="images/mobile.svg" />
+          8&nbsp;(800)&nbsp;678&#8209;34&#8209;24
+        </a>
+        <div class="socials">
+          <a href="https://vk.com">
+            <img alt="ВКонтакте" src="images/vk.png" />
+          </a>
+          <a href="https://t.me">
+            <img alt="Telegram" src="images/telegram.png" />
+          </a>
+          <a href="https://www.whatsapp.com">
+            <img alt="WhatsApp" src="images/whatsapp.png" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <template id="row">
+      <div class="row">
+        <input aria-label="Выбрать товар" class="select" type="checkbox" />
+        <div class="photo-box">
+          <img alt="" class="photo" src="images/image_1.png" />
+        </div>
+        <p class="name"></p>
+        <div class="counter">
+          <button class="minus" type="button">−</button>
+          <span class="count"></span>
+          <button class="plus" type="button">+</button>
+        </div>
+        <p class="sum"></p>
+        <button class="link-button delete" type="button">× Удалить</button>
+      </div>
+    </template>
+
+    <template id="order">
+      <div class="order">
+        <span class="order-name"></span>
+        <span class="order-count"></span>
+        <span class="order-total"></span>
+      </div>
+    </template>
+
+    <dialog class="dialog" id="delete-dialog">
+      <form class="dialog-form" method="dialog">
+        <button aria-label="Закрыть" class="close" type="submit">×</button>
+        <p>Вы уверены, что хотите удалить?</p>
+        <div class="buttons">
+          <button class="link-button" type="submit">Отмена</button>
+          <button class="button" id="confirm-delete" type="submit">
+            Да, удалить
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="success-dialog">
+      <form class="dialog-form" method="dialog">
+        <button aria-label="Закрыть" class="close" type="submit">×</button>
+        <img alt="" src="images/smile.svg" />
+        <p>Спасибо, ваш заказ успешно оформлен</p>
+        <p class="note" id="order-number"></p>
+        <p class="note">
+          Мы свяжемся с вами в течение 10 минут, чтобы уточнить удобное для вас
+          время доставки
+        </p>
+        <div class="buttons">
+          <button class="button" type="submit">Ок</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
