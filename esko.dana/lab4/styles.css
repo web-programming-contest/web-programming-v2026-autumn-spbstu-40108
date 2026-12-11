@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(180deg, #ffe3ee 0%, #fff5f9 320px);
+  background-color: #fff5f9;
+  background-repeat: no-repeat;
+  color: #4a1f33;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  color: #c2255c;
+}
+
+h2 {
+  color: #a61e4d;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel,
+.course-card {
+  padding: 20px;
+  border: 1px solid #f8c8dc;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgb(194 37 92 / 0.1);
+}
+
+.course-form,
+.student-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: #7a3555;
+  font-size: 14px;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #f0a8c3;
+  border-radius: 10px;
+  background-color: #fffafc;
+  color: #4a1f33;
+}
+
+input:hover {
+  border-color: #e64980;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background-color: #c2255c;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #a61e4d;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #862e9c;
+  outline-offset: 3px;
+}
+
+.course-list {
+  display: grid;
+  gap: 16px;
+}
+
+.course-header,
+.student-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.course-title {
+  margin: 0;
+  color: #a61e4d;
+}
+
+.course-meta,
+.empty-message {
+  color: #9c5878;
+}
+
+.student-list {
+  padding: 0;
+  list-style: none;
+}
+
+.student-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #fde0ec;
+}
+
+.delete-button {
+  background-color: #fff;
+  color: #c2255c;
+  box-shadow: inset 0 0 0 2px #c2255c;
+}
+
+.delete-button:hover {
+  background-color: #ffe3ee;
+}
+
+.status {
+  min-height: 24px;
+  color: #862e9c;
+}
+
+.status-error {
+  color: #c92a2a;
+}
+
+@media (width <=480px) {
+  .course-form,
+  .student-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  label {
+    flex: auto;
+  }
+}
