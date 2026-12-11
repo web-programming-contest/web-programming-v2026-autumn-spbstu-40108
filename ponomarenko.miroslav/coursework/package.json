@@ -1,0 +1,14 @@
+{
+  "name": "gadget-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backend": "node backend.js",
+    "frontend": "node frontend.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}
