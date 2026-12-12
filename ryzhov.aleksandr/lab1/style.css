@@ -5,6 +5,7 @@
   height: 200px;
   justify-content: center;
   align-items: center;
+  background-color: #f2f2f2;
 }
 
 .reg-form-field {
@@ -19,12 +20,14 @@
   display: table-cell;
   margin: 10px;
   font: 18px "Fira Sans", sans-serif;
+  color: #333;
 }
 
 label, input {
   display: table-cell;
   margin: 10px;
   font: 16px "Fira Sans", sans-serif;
+  color: #333;
 }
 
 label {
