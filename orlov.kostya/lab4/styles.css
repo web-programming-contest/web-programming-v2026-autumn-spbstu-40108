@@ -1,0 +1,348 @@
+:root {
+  color: #242a25;
+  background: #e9ece8;
+  font-family: 'Trebuchet MS', 'DejaVu Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizelegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.shell {
+  width: min(100% - 56px, 1180px);
+  margin: 0 auto;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0;
+  border-bottom: 1px solid #c8cec8;
+  font:
+    500 10px ui-monospace,
+    monospace;
+  letter-spacing: 0;
+}
+
+.brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand span,
+.course-label,
+.eyebrow,
+footer {
+  color: #747d76;
+}
+
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 48px 0 34px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 58px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.status {
+  margin: 0 0 4px;
+  color: #53675b;
+  font-size: 12px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.8fr);
+  gap: 42px;
+  border-top: 1px solid #c8cec8;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 26px 0;
+}
+
+.form-block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.form-block h2,
+.section-heading h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+label {
+  margin-top: 4px;
+  color: #58625a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid #c5ccc6;
+  border-radius: 3px;
+  outline: none;
+  background: #f7f8f6;
+  color: #242a25;
+  font:
+    12px 'Trebuchet MS',
+    'DejaVu Sans',
+    sans-serif;
+}
+
+input:focus,
+select:focus {
+  border-color: #34704e;
+  box-shadow: 0 0 0 2px #34704e20;
+}
+
+button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 3px;
+  background: #2e6747;
+  color: #fff;
+  font:
+    600 11px 'Trebuchet MS',
+    'DejaVu Sans',
+    sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #234f36;
+}
+
+.primary-button {
+  margin-top: 8px;
+  padding: 0 12px;
+}
+
+.lookup {
+  padding-top: 22px;
+  border-top: 1px solid #c8cec8;
+}
+
+.lookup-result {
+  display: block;
+  min-height: 44px;
+  margin-top: 10px;
+  color: #53675b;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.garage {
+  min-width: 0;
+  padding: 26px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading span {
+  color: #747d76;
+  font:
+    9px ui-monospace,
+    monospace;
+}
+
+.car-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.car-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #d0d5d0;
+  border-radius: 3px;
+  background: #f8f9f7;
+}
+
+.car-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e0e4e0;
+}
+
+.car-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.text-button {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: #64746a;
+  font-size: 10px;
+}
+
+.text-button:hover {
+  background: transparent;
+  color: #a63e36;
+  text-decoration: underline;
+}
+
+.delete-button {
+  flex: 0 0 auto;
+}
+
+.owner-heading {
+  margin: 14px 0 7px;
+  color: #747d76;
+  font:
+    9px ui-monospace,
+    monospace;
+  text-transform: uppercase;
+}
+
+.owner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owner-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.no-owner {
+  color: #89918b;
+}
+
+.owner-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.owner-form input {
+  min-width: 0;
+  min-height: 34px;
+  font-size: 10px;
+}
+
+.owner-form button {
+  flex: 0 0 auto;
+  padding: 0 9px;
+  font-size: 9px;
+}
+
+.empty-state {
+  padding: 40px 18px;
+  border: 1px dashed #c5ccc6;
+  color: #747d76;
+  text-align: center;
+  font-size: 12px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px 0 26px;
+  border-top: 1px solid #c8cec8;
+  font:
+    9px ui-monospace,
+    monospace;
+  letter-spacing: 0;
+}
+
+@media (width <= 760px) {
+  .shell {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (width <= 520px) {
+  .course-label {
+    font-size: 8px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sidebar,
+  .car-list {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гараж — список автомобилей</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a href="./" class="brand">ГАРАЖ<span> / 04</span></a>
+        <span class="course-label">ПРОДВИНУТЫЙ JAVASCRIPT</span>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">ЛАБОРАТОРНАЯ РАБОТА 04</p>
+          <h1>Автомобили</h1>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Список сохранен в этом браузере
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Управление автомобилями">
+        <aside class="sidebar">
+          <form id="car-form" class="form-block" data-testid="entity-form">
+            <h2>Новый автомобиль</h2>
+            <label for="make">Марка</label>
+            <input
+              id="make"
+              name="make"
+              type="text"
+              autocomplete="organization"
+              required
+              maxlength="60"
+            />
+            <label for="model">Модель</label>
+            <input
+              id="model"
+              name="model"
+              type="text"
+              required
+              maxlength="60"
+            />
+            <button type="submit" class="primary-button">
+              Добавить автомобиль
+            </button>
+          </form>
+
+          <section class="form-block lookup" aria-labelledby="lookup-title">
+            <h2 id="lookup-title">Быстрый поиск</h2>
+            <label for="owner-lookup">Владелец</label>
+            <select id="owner-lookup">
+              <option value="">Все владельцы</option>
+            </select>
+            <label for="make-lookup">Марка</label>
+            <select id="make-lookup">
+              <option value="">Все марки</option>
+            </select>
+            <output
+              id="lookup-result"
+              class="lookup-result"
+              aria-live="polite"
+            ></output>
+          </section>
+        </aside>
+
+        <section class="garage" aria-labelledby="garage-title">
+          <div class="section-heading">
+            <h2 id="garage-title">Мой список</h2>
+            <span id="car-count">0 АВТОМОБИЛЕЙ</span>
+          </div>
+          <div id="car-list" class="car-list" data-testid="entity-list"></div>
+          <p id="empty-state" class="empty-state" hidden>
+            Список пока пуст. Добавьте первый автомобиль.
+          </p>
+        </section>
+      </section>
+
+      <footer>
+        <span>ДАННЫЕ ХРАНЯТСЯ ЛОКАЛЬНО</span
+        ><span>КЛАСС · МАССИВЫ · PROMISE</span>
+      </footer>
+    </main>
+  </body>
+</html>
