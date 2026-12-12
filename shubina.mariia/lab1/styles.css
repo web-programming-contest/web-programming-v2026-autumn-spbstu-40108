@@ -1,0 +1,41 @@
+.cards {
+  display: flex;
+  flex-wrap: wrap; /* на узких экранах карточки переносятся, горизонтального скролла нет */
+  gap: 20px; /* отступ 20px между карточками */
+}
+
+.card {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.card img {
+  display: block;
+  box-sizing: border-box;
+  width: 200px; /* размер изображения 200px на 150px */
+  height: 150px;
+  padding: 10px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 0;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.card p {
+  margin: 0;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* Дополнительное задание: на экранах уже 600px карточки идут в столбец */
+@media (width < 600px) {
+  .cards {
+    flex-direction: column;
+  }
+}
