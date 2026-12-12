@@ -1,0 +1,32 @@
+.reg-form {
+  display: table;
+  flex-direction: column;
+  width: 450px;
+  height: 200px;
+  justify-content: center;
+  align-items: center;
+}
+
+.reg-form-field {
+  display: table-row;
+}
+
+.reg-form-field-radio {
+  display: table-row;
+}
+
+.reg-form-field-button {
+  display: table-cell;
+  margin: 10px;
+  font: 18px "Fira Sans", sans-serif;
+}
+
+label, input {
+  display: table-cell;
+  margin: 10px;
+  font: 16px "Fira Sans", sans-serif;
+}
+
+label {
+  padding-right: 10px;
+}
