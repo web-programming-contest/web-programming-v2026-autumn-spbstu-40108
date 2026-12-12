@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reg-form">
+    <form action="" method="get" class="reg-form">
+      <div class="reg-form-field">
+        <label for="first-name"><b>Введите имя</b></label>
+        <input type="text" name="first-name" id="first-name" placeholder="Имя..." autocomplete="given-name" required>
+      </div>
+
+      <div class="reg-form-field">
+        <label for="last-name"><b>Введите фамилию</b></label>
+        <input type="text" name="last-name" id="last-name" placeholder="Фамилия..." required>
+      </div>
+
+      <div class="reg-form-field">
+        <label for="email"><b>Введите email</b></label>
+        <input type="email" name="email" id="email" placeholder="Email..." required>
+      </div>
+
+      <div class="reg-form-field">
+        <label for="password"><b>Введите пароль</b></label>
+        <input type="password" name="password" id="password" placeholder="Пароль..." required>
+      </div>
+
+      <div class="reg-form-field">
+        <label for="password-conf"><b>Повторите пароль</b></label>
+        <input type="password" name="password-conf" id="password-conf" placeholder="Пароль..." required>
+      </div>
+
+      <div class="reg-form-field">
+        <label for="birth-date"><b>Повторите пароль</b></label>
+        <input type="date" name="birth-date" id="birth-date" placeholder="Дата рождения..." required>
+      </div>
+
+      <div class="reg-form-field">
+        <label><b>Выберите пол:</b></label>
+        <div class="reg-form-field-radio">
+          <label for="male">Мужской</label>
+          <input type="radio" name="gender" id="male" value="male" required>
+          <label for="female">Женский</label>
+          <input type="radio" name="gender" id="female" value="female" required>
+        </div>
+      </div>
+
+      <div class="reg-form-field">
+          <button type="submit" class="reg-form-field-button"><b>Отправить форму</b></button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
