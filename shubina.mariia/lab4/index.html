@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог товаров — задача 4</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f3f5f9;color:#202536}
+main{max-width:1100px;margin:32px auto;padding:0 18px}.panel,.card{background:white;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #17255412}
+h1{margin-bottom:6px}form{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}input,select,button{padding:10px 12px;border:1px solid #cbd2df;border-radius:8px;font-size:14px}
+input{min-width:150px;flex:1}button{background:#3457d5;color:white;border:0;cursor:pointer}button.danger{background:#c43d50}button.secondary{background:#667085}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card h3{margin:0 0 8px}.muted{color:#667085;font-size:13px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{background:#e9edff;color:#3448a5;padding:5px 8px;border-radius:20px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:12px;padding:8px}.section-title{margin-top:24px}.status{color:#16794b;min-height:20px}
+</style></head>
+<body><main>
+<h1>Каталог товаров</h1><p class="muted">Задача 4 · Категории, группировки, фильтры и сохранение данных</p>
+<section class="panel">
+<h2>Добавить товар</h2>
+<form id="productForm"><input id="pId" type="number" placeholder="ID" required><input id="pName" placeholder="Название товара" required><input id="pPrice" type="number" min="0" step="0.01" placeholder="Цена" required><button>Добавить товар</button></form>
+<h2>Добавить или удалить категорию</h2>
+<form id="categoryForm"><select id="categoryProduct" required></select><input id="categoryName" placeholder="Название категории" required><button type="button" id="addCategory">Добавить категорию</button><button type="button" class="danger" id="removeCategory">Удалить категорию</button></form>
+<div class="status" id="status"></div>
+</section>
+<section class="panel">
+<h2>Поиск и фильтрация</h2>
+<form id="filterForm"><input id="categoryFilter" placeholder="Категория"><input id="priceFilter" type="number" min="0" placeholder="Цена выше"><button>Применить фильтр</button><button type="button" class="secondary" id="resetFilter">Сбросить</button></form>
+</section>
+<h2 class="section-title">Товары</h2><div id="products" class="grid"></div>
+<section class="panel"><h2>Аналитика каталога</h2><div id="analytics"></div></section>
+</main>
+<script src="main.js"></script></body></html>
